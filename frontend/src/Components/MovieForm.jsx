@@ -19,6 +19,20 @@ export default function MovieForm({ movie, onSave, onCancel }) {
   useEffect(() => {
     if (movie) {
       setFormData(movie)
+    } else {
+      setFormData({
+        title: '',
+        director: '',
+        release_year: 2024,
+        genre: '',
+        poster_url: '',
+        platform_label: 'Netflix',
+        watch_url: '',
+        watched: false,
+        is_favorite: false,
+        cinematographer: '',
+        format_specs: '4K Digital'
+      })
     }
   }, [movie])
 
@@ -107,7 +121,7 @@ export default function MovieForm({ movie, onSave, onCancel }) {
           <input
             className="form-control"
             name="platform_label"
-            value={formData.platform_label}
+            value={formData.platform_label || ''}
             onChange={handleChange}
           />
         </div>
